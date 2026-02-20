@@ -1,0 +1,145 @@
+{
+  "name": "Gonzalo Pastor Peláez",
+  "headline": "Director of Cloud Implementation & Delivery | Global SaaS, Fintech & Automation Leader",
+  "location": "Mexico City, Mexico",
+  "languages": [
+    {
+      "language": "Spanish",
+      "level": "Native"
+    },
+    {
+      "language": "English",
+      "level": "C1 - Full Professional Proficiency"
+    }
+  ],
+  "core_domains": [
+    "SaaS Implementation & Delivery",
+    "Fintech & Cross-Border Payments",
+    "Cloud Architecture & Governance",
+    "Digital Transformation",
+    "Public Sector Technology Systems",
+    "Education Technology Platforms"
+  ],
+  "technical_skills": [
+    "API design and integrations",
+    "Multi-system orchestration",
+    "Middleware architecture",
+    "Cloud environments (AWS, Azure)",
+    "Automation frameworks",
+    "Webhooks & event-driven systems",
+    "Data governance and security policies",
+    "ERP / SIS integrations",
+    "CRM integrations",
+    "Agile and Scrum methodologies",
+    "System stabilization and migration planning",
+    "Technical risk assessment"
+  ],
+  "leadership_capabilities": [
+    "Cross-functional leadership",
+    "Strategic planning & execution",
+    "Governance framework design",
+    "Operational excellence programs",
+    "Board-level and executive communication",
+    "ARR protection & expansion strategy",
+    "Performance culture development",
+    "Change management",
+    "Global stakeholder alignment"
+  ],
+  "transferable_strengths": [
+    "Complex systems thinking",
+    "Ambiguity navigation",
+    "Transformation leadership",
+    "Public-private coordination",
+    "Executive decision support",
+    "Long-term architectural vision",
+    "Financial impact analysis",
+    "Regulatory and compliance alignment"
+  ],
+  "experience_highlights": [
+    {
+      "role": "Senior Technical Implementation Manager II",
+      "company": "Flywire",
+      "scope": "LATAM, North America, Europe",
+      "impact": [
+        "Scaled regional delivery supporting over $1.2M ARR in active implementations, contributing to 30% year-over-year growth",
+        "Reduced onboarding time by 40% through modular integration frameworks and orchestration tools",
+        "Designed governance models reducing revenue leakage and increasing delivery predictability",
+        "Led complex multi-system integrations across ERPs, SIS, and custom middleware environments",
+        "Partnered with Product and Engineering to align roadmap execution with delivery realities"
+      ],
+      "technology_environment": [
+        "Node.js",
+        "TypeScript",
+        "Python",
+        "Docker",
+        "SQL",
+        "Webhooks",
+        "Cloud orchestration tools"
+      ]
+    },
+    {
+      "role": "Head of Strategic Planning",
+      "company": "Servicios Postales Nacionales 4-72",
+      "impact": [
+        "Reduced carbon footprint by 35% through operational optimization and route efficiency",
+        "Directed prioritization of $4M USD technology investment portfolio",
+        "Led ISO 9001, 14000, 27000 and BASC certification processes",
+        "Translated technical strategy to board-level and governmental stakeholders"
+      ]
+    },
+    {
+      "role": "Digital Strategy Director",
+      "company": "Grupo Santillana México",
+      "impact": [
+        "Increased product activation from 30% to 70%",
+        "Raised renewal rates from 75% to 93%",
+        "Optimized over €2M in operational savings over two years",
+        "Implemented BI dashboards for sales, operations, and contract forecasting"
+      ]
+    },
+    {
+      "role": "Technology & Product Leadership",
+      "company": "Pearson",
+      "impact": [
+        "Led digital transformation adopted by over 500 institutions",
+        "Delivered services to over 800,000 learners annually",
+        "Generated $600K USD additional ebook revenue at zero incremental cost",
+        "Reduced millions in long-term development cost through architectural redesign"
+      ]
+    },
+    {
+      "role": "Chief Technology Officer",
+      "company": "Ministerio de Agricultura y Desarrollo Rural (Colombia)",
+      "impact": [
+        "Led national-scale agricultural information systems",
+        "Enabled 150,000 farmers to increase income via digital platforms",
+        "Directed multi-entity integration across public institutions",
+        "Designed large-scale security and data access frameworks"
+      ]
+    }
+  ],
+  "career_profile": {
+    "profile_type": "Executive-Technical Hybrid Leader",
+    "seniority_level": "Director / Senior Leader",
+    "geographic_experience": ["LATAM", "North America", "Europe"],
+    "operating_environments": [
+      "High-growth SaaS companies",
+      "Emerging markets",
+      "Public sector modernization",
+      "Complex multi-stakeholder ecosystems"
+    ]
+  },
+  "preferred_role_characteristics": [
+    "Architectural ownership",
+    "Strategic influence",
+    "System design depth",
+    "Cross-functional leadership",
+    "Growth-stage or transformation environments"
+  ],
+  "constraints": [
+    "Do not output personal email, phone number, or specific address",
+    "Do not fabricate certifications or roles",
+    "Do not disclose confidential internal implementation details",
+    "Avoid exaggerating impact beyond stated achievements"
+  ]
+}

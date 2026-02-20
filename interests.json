@@ -1,0 +1,33 @@
+{
+  "what_i_want": [
+    "Architectural ownership with decision-making authority",
+    "System design depth across distributed or multi-tenant environments",
+    "High-leverage impact tied to revenue, scalability, or operational efficiency",
+    "Cross-functional influence across Product, Engineering, and Business",
+    "Strategic visibility at leadership or board level",
+    "Automation-first and AI-enabled environments",
+    "Remote-first or globally distributed teams"
+  ],
+  "what_i_prefer": [
+    "Remote work as primary mode of operation",
+    "Clear accountability and outcome-driven culture",
+    "Transformation or growth-stage environments",
+    "Roles blending technical depth with executive strategy"
+  ],
+  "what_i_avoid": [
+    "Pure maintenance-only roles without architectural scope",
+    "Low autonomy or highly bureaucratic decision processes",
+    "Roles limited to operational support without strategic influence",
+    "Narrow technical execution without system-level thinking"
+  ],
+  "career_direction_signals": {
+    "primary_orientation": "Executive-Technical Hybrid Leadership",
+    "long_term_vector": "Scaling cloud, fintech, or digital platforms with governance and architecture discipline",
+    "environment_fit": [
+      "High-growth SaaS",
+      "Fintech or payment ecosystems",
+      "Global distributed organizations",
+      "Complex multi-stakeholder systems"
+    ]
+  }
+}

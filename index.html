@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gonzalo Pastor Pelaez | AI Twin Fit Evaluator</title>
+  <style>
+    :root {
+      --bg-a: #020817;
+      --bg-b: #001437;
+      --ink: #e6edf8;
+      --muted: #9db0d1;
+      --line: rgba(157, 176, 209, 0.22);
+      --panel: rgba(2, 12, 33, 0.62);
+      --soft: rgba(9, 32, 76, 0.5);
+      --accent: #6bc7ff;
+      --ok: #7dd3fc;
+      --warn: #f59e0b;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(1000px 600px at 90% -10%, rgba(30, 74, 184, 0.25), transparent 55%),
+        radial-gradient(700px 500px at -20% 20%, rgba(23, 92, 230, 0.2), transparent 52%),
+        linear-gradient(160deg, var(--bg-a), var(--bg-b));
+      min-height: 100vh;
+    }
+    .container {
+      width: min(1020px, 92vw);
+      margin: 36px auto 60px;
+    }
+    .eyebrow {
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.03;
+      font-weight: 700;
+    }
+    .subtitle {
+      margin: 10px 0 22px;
+      color: #c7d6ee;
+      font-size: clamp(20px, 2.5vw, 34px);
+      font-weight: 500;
+    }
+    .lead {
+      margin: 0 0 24px;
+      max-width: 860px;
+      color: #c4d4ee;
+      line-height: 1.45;
+      font-size: 25px;
+    }
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.44;
+      font-size: 23px;
+      color: #d7e5fa;
+    }
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 21px;
+      font-weight: 650;
+    }
+    .small {
+      margin: 0;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.4;
+    }
+    .controls {
+      display: grid;
+      gap: 10px;
+    }
+    label {
+      font-size: 19px;
+      color: #bdd0eb;
+      font-weight: 600;
+    }
+    textarea, input {
+      width: 100%;
+      background: rgba(3, 12, 35, 0.84);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font: inherit;
+      font-size: 17px;
+      color: var(--ink);
+    }
+    textarea { min-height: 170px; resize: vertical; }
+    .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    button {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 18px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #eaf1fd;
+      color: #09193e;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #d3def1;
+      border-color: var(--line);
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .status {
+      margin-top: 10px;
+      font-weight: 650;
+      white-space: pre-wrap;
+    }
+    .status.error { color: var(--err); }
+    .status.ok { color: var(--ok); }
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--soft);
+    }
+    .metric .k {
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .metric .v {
+      margin-top: 6px;
+      font-size: 35px;
+      font-weight: 750;
+    }
+    .result-list h4 {
+      margin: 14px 0 6px;
+      font-size: 19px;
+      font-weight: 650;
+      color: #d6e4f7;
+    }
+    .result-list ul {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.42;
+      color: #d8e5f7;
+      font-size: 23px;
+    }
+    .result-list p {
+      margin: 0;
+      line-height: 1.42;
+      color: #d8e5f7;
+      font-size: 23px;
+    }
+    pre {
+      margin: 10px 0 0;
+      background: rgba(1, 8, 25, 0.8);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      color: #c9dbf6;
+      overflow: auto;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .muted-note {
+      margin-top: 14px;
+      color: #8ea6ca;
+      font-size: 22px;
+    }
+    .hidden { display: none; }
+    a { color: #c8d8f5; }
+    @media (max-width: 840px) {
+      .grid-two, .result-grid { grid-template-columns: 1fr; }
+      .container { margin-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <p class="eyebrow">Architecture · Strategy · Execution Systems</p>
+    <h1>Gonzalo Pastor Pelaez</h1>
+    <p class="subtitle">Enterprise Systems Architect & Technical Strategy Partner</p>
+    <p class="lead">
+      This is an open experiment. You can run your own role description against my AI Twin profile and see where fit and interest are strong, partial, or low.
+      If it says "not a fit", that is intentional and part of the credibility.
+    </p>
+
+    <section class="grid-two">
+      <article class="card">
+        <h3>Domains Of Application</h3>
+        <ul>
+          <li>Enterprise architecture and long-horizon systems strategy</li>
+          <li>Operating models and integration patterns in complex environments</li>
+          <li>Strategic prioritization, governance, and decision frameworks</li>
+          <li>System-enabled change, capability building, and transformation</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Principles</h3>
+        <ul>
+          <li>Clarity creates velocity.</li>
+          <li>Patterns scale better than heroics.</li>
+          <li>Constraints are design inputs, not obstacles.</li>
+          <li>Good systems reduce cognitive load.</li>
+          <li>Iteration beats prediction.</li>
+          <li>Remove noise and amplify signal.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Try The Evaluator</h2>
+      <p class="small">Paste a full job description. Output is structured and intentionally direct.</p>
+      <div class="controls">
+        <label for="jobDescription">Job Description</label>
+        <textarea id="jobDescription" placeholder="Paste full job description here..."></textarea>
+        <div class="button-row">
+          <button id="runBtn" class="btn-primary">Evaluate Fit</button>
+          <button id="clearBtn" class="btn-secondary" type="button">Clear</button>
+        </div>
+      </div>
+      <p id="fitStatus" class="status hidden"></p>
+    </section>
+
+    <section id="resultCard" class="card hidden">
+      <div class="result-grid">
+        <div class="metric">
+          <div class="k">Fit Score</div>
+          <div id="fitScore" class="v">-</div>
+        </div>
+        <div class="metric">
+          <div class="k">Interest Score</div>
+          <div id="interestScore" class="v">-</div>
+        </div>
+      </div>
+      <div class="result-list">
+        <h4>Top Matches</h4>
+        <ul id="topMatches"></ul>
+        <h4>Gaps Or Risks</h4>
+        <ul id="gapsOrRisks"></ul>
+        <h4>Recommended Interview Focus</h4>
+        <ul id="interviewFocus"></ul>
+        <h4>Short Outreach Pitch</h4>
+        <p id="pitch"></p>
+        <h4>Disclaimer</h4>
+        <p id="disclaimer"></p>
+      </div>
+      <pre id="rawJson"></pre>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Leave A Comment</h2>
+      <p class="small">If you tested this and want to share feedback, context, or an intro, leave a note below.</p>
+      <div class="controls">
+        <label for="feedbackName">Name (optional)</label>
+        <input id="feedbackName" type="text" maxlength="120" placeholder="Your name">
+        <label for="feedbackContact">Contact (optional)</label>
+        <input id="feedbackContact" type="text" maxlength="240" placeholder="LinkedIn URL, email, or preferred channel">
+        <label for="feedbackMessage">Comment</label>
+        <textarea id="feedbackMessage" maxlength="2000" placeholder="Thoughts, suggestions, or hiring context..."></textarea>
+        <div class="button-row">
+          <button id="feedbackBtn" class="btn-primary">Send Comment</button>
+        </div>
+      </div>
+      <p id="feedbackStatus" class="status hidden"></p>
+      <p class="muted-note">
+        Demo note: this is an experimental environment for interaction and discussion.
+        Please avoid confidential or highly sensitive personal data.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const runBtn = document.getElementById("runBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const jdInput = document.getElementById("jobDescription");
+    const fitStatusEl = document.getElementById("fitStatus");
+    const resultCard = document.getElementById("resultCard");
+
+    const fitScoreEl = document.getElementById("fitScore");
+    const interestScoreEl = document.getElementById("interestScore");
+    const topMatchesEl = document.getElementById("topMatches");
+    const gapsEl = document.getElementById("gapsOrRisks");
+    const focusEl = document.getElementById("interviewFocus");
+    const pitchEl = document.getElementById("pitch");
+    const disclaimerEl = document.getElementById("disclaimer");
+    const rawJsonEl = document.getElementById("rawJson");
+
+    const feedbackBtn = document.getElementById("feedbackBtn");
+    const feedbackNameEl = document.getElementById("feedbackName");
+    const feedbackContactEl = document.getElementById("feedbackContact");
+    const feedbackMessageEl = document.getElementById("feedbackMessage");
+    const feedbackStatusEl = document.getElementById("feedbackStatus");
+
+    function setList(target, items) {
+      target.innerHTML = "";
+      if (!Array.isArray(items) || items.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "No items returned.";
+        target.appendChild(li);
+        return;
+      }
+      for (const item of items) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        target.appendChild(li);
+      }
+    }
+
+    function setStatus(el, message, kind) {
+      el.textContent = message;
+      el.className = `status ${kind}`;
+    }
+
+    function clearStatus(el) {
+      el.textContent = "";
+      el.className = "status hidden";
+    }
+
+    runBtn.addEventListener("click", async () => {
+      clearStatus(fitStatusEl);
+      resultCard.classList.add("hidden");
+      const jobDescription = jdInput.value.trim();
+
+      if (jobDescription.length < 50) {
+        setStatus(fitStatusEl, "Job description must be at least 50 characters.", "error");
+        return;
+      }
+
+      runBtn.disabled = true;
+      runBtn.textContent = "Evaluating...";
+
+      try {
+        const res = await fetch("/fit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ job_description: jobDescription })
+        });
+
+        const contentType = res.headers.get("content-type") || "";
+        const payload = contentType.includes("application/json")
+          ? await res.json()
+          : { detail: await res.text() };
+
+        if (!res.ok) {
+          throw new Error(payload.detail || `Request failed with ${res.status}`);
+        }
+
+        fitScoreEl.textContent = String(payload.fit_score ?? "-");
+        interestScoreEl.textContent = String(payload.interest_score ?? "-");
+        setList(topMatchesEl, payload.top_matches);
+        setList(gapsEl, payload.gaps_or_risks);
+        setList(focusEl, payload.recommended_interview_focus);
+        pitchEl.textContent = payload.short_outreach_pitch || "";
+        disclaimerEl.textContent = payload.disclaimer || "";
+        rawJsonEl.textContent = JSON.stringify(payload, null, 2);
+        resultCard.classList.remove("hidden");
+      } catch (err) {
+        setStatus(fitStatusEl, err instanceof Error ? err.message : "Unexpected error.", "error");
+      } finally {
+        runBtn.disabled = false;
+        runBtn.textContent = "Evaluate Fit";
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      jdInput.value = "";
+      clearStatus(fitStatusEl);
+      resultCard.classList.add("hidden");
+    });
+
+    feedbackBtn.addEventListener("click", async () => {
+      clearStatus(feedbackStatusEl);
+      const message = feedbackMessageEl.value.trim();
+      if (message.length < 10) {
+        setStatus(feedbackStatusEl, "Comment must be at least 10 characters.", "error");
+        return;
+      }
+
+      feedbackBtn.disabled = true;
+      feedbackBtn.textContent = "Sending...";
+
+      try {
+        const res = await fetch("/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: feedbackNameEl.value.trim(),
+            contact: feedbackContactEl.value.trim(),
+            message
+          })
+        });
+        const payload = await res.json();
+        if (!res.ok || !payload.ok) {
+          throw new Error(payload.detail || `Request failed with ${res.status}`);
+        }
+        feedbackMessageEl.value = "";
+        setStatus(feedbackStatusEl, "Thanks. Your comment was recorded.", "ok");
+      } catch (err) {
+        setStatus(feedbackStatusEl, err instanceof Error ? err.message : "Unexpected error.", "error");
+      } finally {
+        feedbackBtn.disabled = false;
+        feedbackBtn.textContent = "Send Comment";
+      }
+    });
+  </script>
+</body>
+</html>
